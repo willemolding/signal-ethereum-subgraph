@@ -1,0 +1,74 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: BoundlessMarket
+    network: base
+    source:
+      address: "0x26759dbB201aFbA361Bec78E097Aa3942B0b4AB8"
+      abi: BoundlessMarket
+      startBlock: 31134603
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - CallbackFailed
+        - Deposit
+        - EIP712DomainChanged
+        - Initialized
+        - OwnershipTransferStarted
+        - OwnershipTransferred
+        - PaymentRequirementsFailed
+        - ProofDelivered
+        - ProverSlashed
+        - RequestFulfilled
+        - RequestLocked
+        - RequestSubmitted
+        - StakeDeposit
+        - StakeWithdrawal
+        - Upgraded
+        - Upgraded1
+        - Withdrawal
+      abis:
+        - name: BoundlessMarket
+          file: ./abis/BoundlessMarket.json
+      eventHandlers:
+        - event: CallbackFailed(indexed uint256,address,bytes)
+          handler: handleCallbackFailed
+        - event: Deposit(indexed address,uint256)
+          handler: handleDeposit
+        - event: EIP712DomainChanged()
+          handler: handleEIP712DomainChanged
+        - event: Initialized(uint64)
+          handler: handleInitialized
+        - event: OwnershipTransferStarted(indexed address,indexed address)
+          handler: handleOwnershipTransferStarted
+        - event: OwnershipTransferred(indexed address,indexed address)
+          handler: handleOwnershipTransferred
+        - event: PaymentRequirementsFailed(bytes)
+          handler: handlePaymentRequirementsFailed
+        - event: ProofDelivered(indexed uint256,indexed address,(uint256,bytes32,bytes32,bytes,bytes))
+          handler: handleProofDelivered
+        - event: ProverSlashed(indexed uint256,uint256,uint256,address)
+          handler: handleProverSlashed
+        - event: RequestFulfilled(indexed uint256,indexed address,(uint256,bytes32,bytes32,bytes,bytes))
+          handler: handleRequestFulfilled
+        - event: RequestLocked(indexed uint256,address,(uint256,(bytes32,(address,uint96),(uint8,bytes),bytes4),string,(uint8,bytes),(uint256,uint256,uint64,uint32,uint32,uint32,uint256)),bytes)
+          handler: handleRequestLocked
+        - event: RequestSubmitted(indexed uint256,(uint256,(bytes32,(address,uint96),(uint8,bytes),bytes4),string,(uint8,bytes),(uint256,uint256,uint64,uint32,uint32,uint32,uint256)),bytes)
+          handler: handleRequestSubmitted
+        - event: StakeDeposit(indexed address,uint256)
+          handler: handleStakeDeposit
+        - event: StakeWithdrawal(indexed address,uint256)
+          handler: handleStakeWithdrawal
+        - event: Upgraded(indexed uint64)
+          handler: handleUpgraded
+        - event: Upgraded(indexed address)
+          handler: handleUpgraded1
+        - event: Withdrawal(indexed address,uint256)
+          handler: handleWithdrawal
+      file: ./src/boundless-market.ts

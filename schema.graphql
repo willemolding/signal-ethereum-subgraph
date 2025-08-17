@@ -1,0 +1,6 @@
+type ExampleEntity @entity(immutable: true) {
+  id: Bytes!
+  count: BigInt!
+  requestId: BigInt! # uint256
+  callback: Bytes! # address
+}
