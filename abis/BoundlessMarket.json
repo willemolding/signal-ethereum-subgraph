@@ -1,2443 +1,3777 @@
 [
   {
+    "type": "constructor",
     "inputs": [
       {
-        "internalType": "contract IRiscZeroVerifier",
         "name": "verifier",
-        "type": "address"
+        "type": "address",
+        "internalType": "contract IRiscZeroVerifier"
       },
-      { "internalType": "bytes32", "name": "assessorId", "type": "bytes32" },
       {
-        "internalType": "address",
-        "name": "stakeTokenContract",
-        "type": "address"
+        "name": "assessorId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "deprecatedAssessorId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "deprecatedAssessorDuration",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "collateralTokenContract",
+        "type": "address",
+        "internalType": "address"
       }
     ],
-    "stateMutability": "nonpayable",
-    "type": "constructor"
+    "stateMutability": "nonpayable"
   },
   {
-    "inputs": [
-      { "internalType": "address", "name": "target", "type": "address" }
-    ],
-    "name": "AddressEmptyCode",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "uint256", "name": "batchSize", "type": "uint256" },
-      { "internalType": "uint256", "name": "limit", "type": "uint256" }
-    ],
-    "name": "BatchSizeExceedsLimit",
-    "type": "error"
-  },
-  { "inputs": [], "name": "ECDSAInvalidSignature", "type": "error" },
-  {
-    "inputs": [
-      { "internalType": "uint256", "name": "length", "type": "uint256" }
-    ],
-    "name": "ECDSAInvalidSignatureLength",
-    "type": "error"
-  },
-  {
-    "inputs": [{ "internalType": "bytes32", "name": "s", "type": "bytes32" }],
-    "name": "ECDSAInvalidSignatureS",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "address", "name": "implementation", "type": "address" }
-    ],
-    "name": "ERC1967InvalidImplementation",
-    "type": "error"
-  },
-  { "inputs": [], "name": "ERC1967NonPayable", "type": "error" },
-  { "inputs": [], "name": "FailedInnerCall", "type": "error" },
-  {
-    "inputs": [
-      { "internalType": "address", "name": "account", "type": "address" }
-    ],
-    "name": "InsufficientBalance",
-    "type": "error"
-  },
-  { "inputs": [], "name": "InvalidInitialization", "type": "error" },
-  { "inputs": [], "name": "InvalidRequest", "type": "error" },
-  { "inputs": [], "name": "InvalidSignature", "type": "error" },
-  { "inputs": [], "name": "NotInitializing", "type": "error" },
-  {
-    "inputs": [
-      { "internalType": "address", "name": "owner", "type": "address" }
-    ],
-    "name": "OwnableInvalidOwner",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "address", "name": "account", "type": "address" }
-    ],
-    "name": "OwnableUnauthorizedAccount",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" },
-      { "internalType": "uint64", "name": "deadline", "type": "uint64" }
-    ],
-    "name": "RequestIsExpired",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" }
-    ],
-    "name": "RequestIsFulfilled",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" }
-    ],
-    "name": "RequestIsLocked",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" },
-      { "internalType": "uint64", "name": "deadline", "type": "uint64" }
-    ],
-    "name": "RequestIsNotExpired",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" }
-    ],
-    "name": "RequestIsNotLocked",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" }
-    ],
-    "name": "RequestIsNotLockedOrPriced",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" }
-    ],
-    "name": "RequestIsSlashed",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" },
-      { "internalType": "uint64", "name": "lockDeadline", "type": "uint64" }
-    ],
-    "name": "RequestLockIsExpired",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "uint8", "name": "bits", "type": "uint8" },
-      { "internalType": "uint256", "name": "value", "type": "uint256" }
-    ],
-    "name": "SafeCastOverflowedUintDowncast",
-    "type": "error"
-  },
-  {
-    "inputs": [
-      { "internalType": "bytes4", "name": "required", "type": "bytes4" },
-      { "internalType": "bytes4", "name": "provided", "type": "bytes4" }
-    ],
-    "name": "SelectorMismatch",
-    "type": "error"
-  },
-  { "inputs": [], "name": "TransferFailed", "type": "error" },
-  { "inputs": [], "name": "UUPSUnauthorizedCallContext", "type": "error" },
-  {
-    "inputs": [
-      { "internalType": "bytes32", "name": "slot", "type": "bytes32" }
-    ],
-    "name": "UUPSUnsupportedProxiableUUID",
-    "type": "error"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "RequestId",
-        "name": "requestId",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "address",
-        "name": "callback",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "bytes",
-        "name": "error",
-        "type": "bytes"
-      }
-    ],
-    "name": "CallbackFailed",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "account",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "value",
-        "type": "uint256"
-      }
-    ],
-    "name": "Deposit",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
+    "type": "function",
+    "name": "ADMIN_ROLE",
     "inputs": [],
-    "name": "EIP712DomainChanged",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint64",
-        "name": "version",
-        "type": "uint64"
-      }
-    ],
-    "name": "Initialized",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "previousOwner",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "newOwner",
-        "type": "address"
-      }
-    ],
-    "name": "OwnershipTransferStarted",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "previousOwner",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "newOwner",
-        "type": "address"
-      }
-    ],
-    "name": "OwnershipTransferred",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "bytes",
-        "name": "error",
-        "type": "bytes"
-      }
-    ],
-    "name": "PaymentRequirementsFailed",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "RequestId",
-        "name": "requestId",
-        "type": "uint256"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "prover",
-        "type": "address"
-      },
-      {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "indexed": false,
-        "internalType": "struct Fulfillment",
-        "name": "fulfillment",
-        "type": "tuple"
-      }
-    ],
-    "name": "ProofDelivered",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "RequestId",
-        "name": "requestId",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "stakeBurned",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "stakeTransferred",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "address",
-        "name": "stakeRecipient",
-        "type": "address"
-      }
-    ],
-    "name": "ProverSlashed",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "RequestId",
-        "name": "requestId",
-        "type": "uint256"
-      },
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "prover",
-        "type": "address"
-      },
-      {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "indexed": false,
-        "internalType": "struct Fulfillment",
-        "name": "fulfillment",
-        "type": "tuple"
-      }
-    ],
-    "name": "RequestFulfilled",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "RequestId",
-        "name": "requestId",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "address",
-        "name": "prover",
-        "type": "address"
-      },
-      {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct ProofRequest",
-        "name": "request",
-        "type": "tuple"
-      },
-      {
-        "indexed": false,
-        "internalType": "bytes",
-        "name": "clientSignature",
-        "type": "bytes"
-      }
-    ],
-    "name": "RequestLocked",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "RequestId",
-        "name": "requestId",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct ProofRequest",
-        "name": "request",
-        "type": "tuple"
-      },
-      {
-        "indexed": false,
-        "internalType": "bytes",
-        "name": "clientSignature",
-        "type": "bytes"
-      }
-    ],
-    "name": "RequestSubmitted",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "account",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "value",
-        "type": "uint256"
-      }
-    ],
-    "name": "StakeDeposit",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "account",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "value",
-        "type": "uint256"
-      }
-    ],
-    "name": "StakeWithdrawal",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "uint64",
-        "name": "version",
-        "type": "uint64"
-      }
-    ],
-    "name": "Upgraded",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "implementation",
-        "type": "address"
-      }
-    ],
-    "name": "Upgraded",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "account",
-        "type": "address"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "value",
-        "type": "uint256"
-      }
-    ],
-    "name": "Withdrawal",
-    "type": "event"
-  },
-  {
-    "inputs": [],
-    "name": "ASSESSOR_ID",
-    "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "DEFAULT_MAX_GAS_FOR_VERIFY",
-    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "ERC1271_MAX_GAS_FOR_CHECK",
-    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "MARKET_FEE_BPS",
-    "outputs": [{ "internalType": "uint96", "name": "", "type": "uint96" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "SLASHING_BURN_BPS",
-    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "STAKE_TOKEN_CONTRACT",
-    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "UPGRADE_INTERFACE_VERSION",
-    "outputs": [{ "internalType": "string", "name": "", "type": "string" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "VERIFIER",
     "outputs": [
       {
-        "internalType": "contract IRiscZeroVerifier",
         "name": "",
-        "type": "address"
+        "type": "bytes32",
+        "internalType": "bytes32"
       }
     ],
-    "stateMutability": "view",
-    "type": "function"
+    "stateMutability": "view"
   },
   {
+    "type": "function",
+    "name": "ASSESSOR_ID",
     "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "COLLATERAL_TOKEN_CONTRACT",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "DEFAULT_ADMIN_ROLE",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "DEFAULT_MAX_GAS_FOR_VERIFY",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "DEPRECATED_ASSESSOR_EXPIRES_AT",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "DEPRECATED_ASSESSOR_ID",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "ERC1271_MAX_GAS_FOR_CHECK",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MARKET_FEE_BPS",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint96",
+        "internalType": "uint96"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "SLASHING_BURN_BPS",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "UPGRADE_INTERFACE_VERSION",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "VERIFIER",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IRiscZeroVerifier"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "VERSION",
-    "outputs": [{ "internalType": "uint64", "name": "", "type": "uint64" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
     "inputs": [],
-    "name": "acceptOwnership",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
-    "inputs": [
-      { "internalType": "address", "name": "addr", "type": "address" }
-    ],
+    "type": "function",
     "name": "balanceOf",
-    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
     "inputs": [
-      { "internalType": "address", "name": "addr", "type": "address" }
+      {
+        "name": "addr",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    "name": "balanceOfStake",
-    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
-    "stateMutability": "view",
-    "type": "function"
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
-    "inputs": [],
+    "type": "function",
+    "name": "balanceOfCollateral",
+    "inputs": [
+      {
+        "name": "addr",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "deposit",
-    "outputs": [],
-    "stateMutability": "payable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "uint256", "name": "value", "type": "uint256" }
-    ],
-    "name": "depositStake",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "uint256", "name": "value", "type": "uint256" },
-      { "internalType": "uint256", "name": "deadline", "type": "uint256" },
-      { "internalType": "uint8", "name": "v", "type": "uint8" },
-      { "internalType": "bytes32", "name": "r", "type": "bytes32" },
-      { "internalType": "bytes32", "name": "s", "type": "bytes32" }
-    ],
-    "name": "depositStakeWithPermit",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "depositCollateral",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "depositCollateralWithPermit",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "v",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "r",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "s",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "eip712Domain",
+    "inputs": [],
     "outputs": [
-      { "internalType": "bytes1", "name": "fields", "type": "bytes1" },
-      { "internalType": "string", "name": "name", "type": "string" },
-      { "internalType": "string", "name": "version", "type": "string" },
-      { "internalType": "uint256", "name": "chainId", "type": "uint256" },
       {
-        "internalType": "address",
+        "name": "fields",
+        "type": "bytes1",
+        "internalType": "bytes1"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "chainId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
         "name": "verifyingContract",
-        "type": "address"
+        "type": "address",
+        "internalType": "address"
       },
-      { "internalType": "bytes32", "name": "salt", "type": "bytes32" },
-      { "internalType": "uint256[]", "name": "extensions", "type": "uint256[]" }
+      {
+        "name": "salt",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "extensions",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      }
     ],
-    "stateMutability": "view",
-    "type": "function"
+    "stateMutability": "view"
   },
   {
-    "inputs": [],
+    "type": "function",
     "name": "eip712DomainSeparator",
-    "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
+    "inputs": [],
+    "outputs": [
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
-        "name": "fills",
-        "type": "tuple[]"
-      },
-      {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
-        "name": "assessorReceipt",
-        "type": "tuple"
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
       }
     ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "fulfill",
-    "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
         "name": "fills",
-        "type": "tuple[]"
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
       },
       {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
         "name": "assessorReceipt",
-        "type": "tuple"
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
       }
     ],
+    "outputs": [
+      {
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "fulfillAndWithdraw",
-    "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
+    "inputs": [
+      {
+        "name": "fills",
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      },
+      {
+        "name": "assessorReceipt",
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
+      }
     ],
-    "stateMutability": "nonpayable",
-    "type": "function"
+    "outputs": [
+      {
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
   },
   {
-    "inputs": [],
+    "type": "function",
+    "name": "getRoleAdmin",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "grantRole",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "hasRole",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "imageInfo",
+    "inputs": [],
     "outputs": [
-      { "internalType": "bytes32", "name": "", "type": "bytes32" },
-      { "internalType": "string", "name": "", "type": "string" }
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "",
+        "type": "string",
+        "internalType": "string"
+      }
     ],
-    "stateMutability": "view",
-    "type": "function"
+    "stateMutability": "view"
   },
   {
-    "inputs": [
-      { "internalType": "address", "name": "initialOwner", "type": "address" },
-      { "internalType": "string", "name": "_imageUrl", "type": "string" }
-    ],
+    "type": "function",
     "name": "initialize",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "internalType": "struct ProofRequest",
-        "name": "request",
-        "type": "tuple"
+        "name": "initialOwner",
+        "type": "address",
+        "internalType": "address"
       },
-      { "internalType": "bytes", "name": "clientSignature", "type": "bytes" }
+      {
+        "name": "_imageUrl",
+        "type": "string",
+        "internalType": "string"
+      }
     ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "lockRequest",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "internalType": "struct ProofRequest",
         "name": "request",
-        "type": "tuple"
+        "type": "tuple",
+        "internalType": "struct ProofRequest",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
       },
-      { "internalType": "bytes", "name": "clientSignature", "type": "bytes" },
-      { "internalType": "bytes", "name": "proverSignature", "type": "bytes" }
+      {
+        "name": "clientSignature",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "lockRequestWithSignature",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "owner",
-    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "pendingOwner",
-    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
+        "name": "request",
+        "type": "tuple",
+        "internalType": "struct ProofRequest",
         "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
           {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
             "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
+            "type": "tuple",
+            "internalType": "struct Requirements",
             "components": [
               {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
               },
               {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
               },
               {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
               }
-            ],
-            "internalType": "struct Offer",
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
             "name": "offer",
-            "type": "tuple"
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
           }
-        ],
-        "internalType": "struct ProofRequest[]",
-        "name": "requests",
-        "type": "tuple[]"
+        ]
       },
       {
-        "internalType": "bytes[]",
-        "name": "clientSignatures",
-        "type": "bytes[]"
+        "name": "clientSignature",
+        "type": "bytes",
+        "internalType": "bytes"
       },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
-        "name": "fills",
-        "type": "tuple[]"
-      },
-      {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
-        "name": "assessorReceipt",
-        "type": "tuple"
+        "name": "proverSignature",
+        "type": "bytes",
+        "internalType": "bytes"
       }
     ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "priceAndFulfill",
-    "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "internalType": "struct ProofRequest[]",
         "name": "requests",
-        "type": "tuple[]"
+        "type": "tuple[]",
+        "internalType": "struct ProofRequest[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
       },
       {
-        "internalType": "bytes[]",
         "name": "clientSignatures",
-        "type": "bytes[]"
+        "type": "bytes[]",
+        "internalType": "bytes[]"
       },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
         "name": "fills",
-        "type": "tuple[]"
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
       },
       {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
         "name": "assessorReceipt",
-        "type": "tuple"
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
       }
     ],
+    "outputs": [
+      {
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "priceAndFulfillAndWithdraw",
-    "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
+        "name": "requests",
+        "type": "tuple[]",
+        "internalType": "struct ProofRequest[]",
         "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
           {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
             "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
+            "type": "tuple",
+            "internalType": "struct Requirements",
             "components": [
               {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
               },
               {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
               },
               {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
               }
-            ],
-            "internalType": "struct Offer",
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
             "name": "offer",
-            "type": "tuple"
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
           }
-        ],
-        "internalType": "struct ProofRequest",
-        "name": "request",
-        "type": "tuple"
+        ]
       },
-      { "internalType": "bytes", "name": "clientSignature", "type": "bytes" }
+      {
+        "name": "clientSignatures",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      },
+      {
+        "name": "fills",
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      },
+      {
+        "name": "assessorReceipt",
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
+      }
     ],
+    "outputs": [
+      {
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "priceRequest",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "proxiableUUID",
-    "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "renounceOwnership",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "id", "type": "uint256" }
-    ],
-    "name": "requestDeadline",
-    "outputs": [{ "internalType": "uint64", "name": "", "type": "uint64" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "id", "type": "uint256" }
-    ],
-    "name": "requestIsFulfilled",
-    "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "id", "type": "uint256" }
-    ],
-    "name": "requestIsLocked",
-    "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "id", "type": "uint256" }
-    ],
-    "name": "requestIsSlashed",
-    "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "id", "type": "uint256" }
-    ],
-    "name": "requestLockDeadline",
-    "outputs": [{ "internalType": "uint64", "name": "", "type": "uint64" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [{ "internalType": "RequestId", "name": "", "type": "uint256" }],
-    "name": "requestLocks",
-    "outputs": [
-      { "internalType": "address", "name": "prover", "type": "address" },
-      { "internalType": "uint64", "name": "lockDeadline", "type": "uint64" },
-      { "internalType": "uint24", "name": "deadlineDelta", "type": "uint24" },
-      { "internalType": "uint8", "name": "requestLockFlags", "type": "uint8" },
-      { "internalType": "uint96", "name": "price", "type": "uint96" },
-      { "internalType": "uint96", "name": "stake", "type": "uint96" },
-      { "internalType": "bytes32", "name": "requestDigest", "type": "bytes32" }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "string", "name": "_imageUrl", "type": "string" }
-    ],
-    "name": "setImageUrl",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "RequestId", "name": "requestId", "type": "uint256" }
-    ],
-    "name": "slash",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "internalType": "struct ProofRequest",
         "name": "request",
-        "type": "tuple"
+        "type": "tuple",
+        "internalType": "struct ProofRequest",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
       },
-      { "internalType": "bytes", "name": "clientSignature", "type": "bytes" }
+      {
+        "name": "clientSignature",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "proxiableUUID",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "renounceRole",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "callerConfirmation",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "requestDeadline",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "requestIsFulfilled",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "requestIsLocked",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "requestIsSlashed",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "requestLockDeadline",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "requestLocks",
+    "inputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "prover",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "lockDeadline",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "deadlineDelta",
+        "type": "uint24",
+        "internalType": "uint24"
+      },
+      {
+        "name": "requestLockFlags",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "price",
+        "type": "uint96",
+        "internalType": "uint96"
+      },
+      {
+        "name": "collateral",
+        "type": "uint96",
+        "internalType": "uint96"
+      },
+      {
+        "name": "requestDigest",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "revokeRole",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setImageUrl",
+    "inputs": [
+      {
+        "name": "_imageUrl",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "slash",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "submitRequest",
-    "outputs": [],
-    "stateMutability": "payable",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
-        "internalType": "address",
-        "name": "setVerifierAddress",
-        "type": "address"
+        "name": "request",
+        "type": "tuple",
+        "internalType": "struct ProofRequest",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
       },
-      { "internalType": "bytes32", "name": "root", "type": "bytes32" },
-      { "internalType": "bytes", "name": "seal", "type": "bytes" }
+      {
+        "name": "clientSignature",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
     "name": "submitRoot",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
-      { "internalType": "address", "name": "setVerifier", "type": "address" },
-      { "internalType": "bytes32", "name": "root", "type": "bytes32" },
-      { "internalType": "bytes", "name": "seal", "type": "bytes" },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
-        "name": "fills",
-        "type": "tuple[]"
+        "name": "setVerifierAddress",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
-        "name": "assessorReceipt",
-        "type": "tuple"
+        "name": "root",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "seal",
+        "type": "bytes",
+        "internalType": "bytes"
       }
     ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "submitRootAndFulfill",
-    "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
-      { "internalType": "address", "name": "setVerifier", "type": "address" },
-      { "internalType": "bytes32", "name": "root", "type": "bytes32" },
-      { "internalType": "bytes", "name": "seal", "type": "bytes" },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
-        "name": "fills",
-        "type": "tuple[]"
+        "name": "setVerifier",
+        "type": "address",
+        "internalType": "address"
       },
       {
+        "name": "root",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "seal",
+        "type": "bytes",
+        "internalType": "bytes"
+      },
+      {
+        "name": "fills",
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
         "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
           {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
           },
           {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      },
+      {
         "name": "assessorReceipt",
-        "type": "tuple"
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
       }
     ],
+    "outputs": [
+      {
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "submitRootAndFulfillAndWithdraw",
-    "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
-      { "internalType": "address", "name": "setVerifier", "type": "address" },
-      { "internalType": "bytes32", "name": "root", "type": "bytes32" },
-      { "internalType": "bytes", "name": "seal", "type": "bytes" },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "internalType": "struct ProofRequest[]",
-        "name": "requests",
-        "type": "tuple[]"
+        "name": "setVerifier",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        "internalType": "bytes[]",
-        "name": "clientSignatures",
-        "type": "bytes[]"
+        "name": "root",
+        "type": "bytes32",
+        "internalType": "bytes32"
       },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
+        "name": "seal",
+        "type": "bytes",
+        "internalType": "bytes"
+      },
+      {
         "name": "fills",
-        "type": "tuple[]"
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
       },
       {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
         "name": "assessorReceipt",
-        "type": "tuple"
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
       }
     ],
+    "outputs": [
+      {
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "submitRootAndPriceAndFulfill",
-    "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [
-      { "internalType": "address", "name": "setVerifier", "type": "address" },
-      { "internalType": "bytes32", "name": "root", "type": "bytes32" },
-      { "internalType": "bytes", "name": "seal", "type": "bytes" },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "components": [
-              {
-                "internalType": "bytes32",
-                "name": "imageId",
-                "type": "bytes32"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "address",
-                    "name": "addr",
-                    "type": "address"
-                  },
-                  {
-                    "internalType": "uint96",
-                    "name": "gasLimit",
-                    "type": "uint96"
-                  }
-                ],
-                "internalType": "struct Callback",
-                "name": "callback",
-                "type": "tuple"
-              },
-              {
-                "components": [
-                  {
-                    "internalType": "enum PredicateType",
-                    "name": "predicateType",
-                    "type": "uint8"
-                  },
-                  { "internalType": "bytes", "name": "data", "type": "bytes" }
-                ],
-                "internalType": "struct Predicate",
-                "name": "predicate",
-                "type": "tuple"
-              },
-              { "internalType": "bytes4", "name": "selector", "type": "bytes4" }
-            ],
-            "internalType": "struct Requirements",
-            "name": "requirements",
-            "type": "tuple"
-          },
-          { "internalType": "string", "name": "imageUrl", "type": "string" },
-          {
-            "components": [
-              {
-                "internalType": "enum InputType",
-                "name": "inputType",
-                "type": "uint8"
-              },
-              { "internalType": "bytes", "name": "data", "type": "bytes" }
-            ],
-            "internalType": "struct Input",
-            "name": "input",
-            "type": "tuple"
-          },
-          {
-            "components": [
-              {
-                "internalType": "uint256",
-                "name": "minPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint256",
-                "name": "maxPrice",
-                "type": "uint256"
-              },
-              {
-                "internalType": "uint64",
-                "name": "biddingStart",
-                "type": "uint64"
-              },
-              {
-                "internalType": "uint32",
-                "name": "rampUpPeriod",
-                "type": "uint32"
-              },
-              {
-                "internalType": "uint32",
-                "name": "lockTimeout",
-                "type": "uint32"
-              },
-              { "internalType": "uint32", "name": "timeout", "type": "uint32" },
-              {
-                "internalType": "uint256",
-                "name": "lockStake",
-                "type": "uint256"
-              }
-            ],
-            "internalType": "struct Offer",
-            "name": "offer",
-            "type": "tuple"
-          }
-        ],
-        "internalType": "struct ProofRequest[]",
+        "name": "setVerifier",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "root",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "seal",
+        "type": "bytes",
+        "internalType": "bytes"
+      },
+      {
         "name": "requests",
-        "type": "tuple[]"
+        "type": "tuple[]",
+        "internalType": "struct ProofRequest[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
       },
       {
-        "internalType": "bytes[]",
         "name": "clientSignatures",
-        "type": "bytes[]"
+        "type": "bytes[]",
+        "internalType": "bytes[]"
       },
       {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
         "name": "fills",
-        "type": "tuple[]"
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
       },
       {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
         "name": "assessorReceipt",
-        "type": "tuple"
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
       }
     ],
-    "name": "submitRootAndPriceAndFulfillAndWithdraw",
     "outputs": [
-      { "internalType": "bytes[]", "name": "paymentError", "type": "bytes[]" }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "address", "name": "newOwner", "type": "address" }
-    ],
-    "name": "transferOwnership",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
       {
-        "internalType": "address",
-        "name": "newImplementation",
-        "type": "address"
-      },
-      { "internalType": "bytes", "name": "data", "type": "bytes" }
-    ],
-    "name": "upgradeToAndCall",
-    "outputs": [],
-    "stateMutability": "payable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "components": [
-          { "internalType": "RequestId", "name": "id", "type": "uint256" },
-          {
-            "internalType": "bytes32",
-            "name": "requestDigest",
-            "type": "bytes32"
-          },
-          { "internalType": "bytes32", "name": "imageId", "type": "bytes32" },
-          { "internalType": "bytes", "name": "journal", "type": "bytes" },
-          { "internalType": "bytes", "name": "seal", "type": "bytes" }
-        ],
-        "internalType": "struct Fulfillment[]",
-        "name": "fills",
-        "type": "tuple[]"
-      },
-      {
-        "components": [
-          { "internalType": "bytes", "name": "seal", "type": "bytes" },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "address", "name": "addr", "type": "address" },
-              { "internalType": "uint96", "name": "gasLimit", "type": "uint96" }
-            ],
-            "internalType": "struct AssessorCallback[]",
-            "name": "callbacks",
-            "type": "tuple[]"
-          },
-          {
-            "components": [
-              { "internalType": "uint16", "name": "index", "type": "uint16" },
-              { "internalType": "bytes4", "name": "value", "type": "bytes4" }
-            ],
-            "internalType": "struct Selector[]",
-            "name": "selectors",
-            "type": "tuple[]"
-          },
-          { "internalType": "address", "name": "prover", "type": "address" }
-        ],
-        "internalType": "struct AssessorReceipt",
-        "name": "assessorReceipt",
-        "type": "tuple"
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
       }
     ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "submitRootAndPriceAndFulfillAndWithdraw",
+    "inputs": [
+      {
+        "name": "setVerifier",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "root",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "seal",
+        "type": "bytes",
+        "internalType": "bytes"
+      },
+      {
+        "name": "requests",
+        "type": "tuple[]",
+        "internalType": "struct ProofRequest[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "clientSignatures",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      },
+      {
+        "name": "fills",
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      },
+      {
+        "name": "assessorReceipt",
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "paymentError",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "supportsInterface",
+    "inputs": [
+      {
+        "name": "interfaceId",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "upgradeToAndCall",
+    "inputs": [
+      {
+        "name": "newImplementation",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
     "name": "verifyDelivery",
+    "inputs": [
+      {
+        "name": "fills",
+        "type": "tuple[]",
+        "internalType": "struct Fulfillment[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      },
+      {
+        "name": "assessorReceipt",
+        "type": "tuple",
+        "internalType": "struct AssessorReceipt",
+        "components": [
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "callbacks",
+            "type": "tuple[]",
+            "internalType": "struct AssessorCallback[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "addr",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "gasLimit",
+                "type": "uint96",
+                "internalType": "uint96"
+              }
+            ]
+          },
+          {
+            "name": "selectors",
+            "type": "tuple[]",
+            "internalType": "struct Selector[]",
+            "components": [
+              {
+                "name": "index",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "value",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "prover",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
+      }
+    ],
     "outputs": [],
-    "stateMutability": "view",
-    "type": "function"
+    "stateMutability": "view"
   },
   {
-    "inputs": [
-      { "internalType": "uint256", "name": "value", "type": "uint256" }
-    ],
+    "type": "function",
     "name": "withdraw",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
     "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
+    "stateMutability": "nonpayable"
   },
   {
+    "type": "function",
+    "name": "withdrawCollateral",
     "inputs": [
-      { "internalType": "uint256", "name": "value", "type": "uint256" }
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    "name": "withdrawFromStakeTreasury",
     "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
+    "stateMutability": "nonpayable"
   },
   {
+    "type": "function",
+    "name": "withdrawFromCollateralTreasury",
     "inputs": [
-      { "internalType": "uint256", "name": "value", "type": "uint256" }
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
     "name": "withdrawFromTreasury",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
     "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
+    "stateMutability": "nonpayable"
   },
   {
+    "type": "event",
+    "name": "CallbackFailed",
     "inputs": [
-      { "internalType": "uint256", "name": "value", "type": "uint256" }
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "RequestId"
+      },
+      {
+        "name": "callback",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "error",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
     ],
-    "name": "withdrawStake",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "CollateralDeposit",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "value",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "CollateralWithdrawal",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "value",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Deposit",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "value",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "EIP712DomainChanged",
+    "inputs": [],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Initialized",
+    "inputs": [
+      {
+        "name": "version",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PaymentRequirementsFailed",
+    "inputs": [
+      {
+        "name": "error",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ProofDelivered",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "RequestId"
+      },
+      {
+        "name": "prover",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "fulfillment",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct Fulfillment",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requestDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "claimDigest",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "fulfillmentDataType",
+            "type": "uint8",
+            "internalType": "enum FulfillmentDataType"
+          },
+          {
+            "name": "fulfillmentData",
+            "type": "bytes",
+            "internalType": "bytes"
+          },
+          {
+            "name": "seal",
+            "type": "bytes",
+            "internalType": "bytes"
+          }
+        ]
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ProverSlashed",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "RequestId"
+      },
+      {
+        "name": "collateralBurned",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "collateralTransferred",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "collateralRecipient",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RequestFulfilled",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "RequestId"
+      },
+      {
+        "name": "prover",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "requestDigest",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RequestLocked",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "RequestId"
+      },
+      {
+        "name": "prover",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "request",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct ProofRequest",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "clientSignature",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RequestSubmitted",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "RequestId"
+      },
+      {
+        "name": "request",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct ProofRequest",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "RequestId"
+          },
+          {
+            "name": "requirements",
+            "type": "tuple",
+            "internalType": "struct Requirements",
+            "components": [
+              {
+                "name": "callback",
+                "type": "tuple",
+                "internalType": "struct Callback",
+                "components": [
+                  {
+                    "name": "addr",
+                    "type": "address",
+                    "internalType": "address"
+                  },
+                  {
+                    "name": "gasLimit",
+                    "type": "uint96",
+                    "internalType": "uint96"
+                  }
+                ]
+              },
+              {
+                "name": "predicate",
+                "type": "tuple",
+                "internalType": "struct Predicate",
+                "components": [
+                  {
+                    "name": "predicateType",
+                    "type": "uint8",
+                    "internalType": "enum PredicateType"
+                  },
+                  {
+                    "name": "data",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  }
+                ]
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "imageUrl",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "input",
+            "type": "tuple",
+            "internalType": "struct Input",
+            "components": [
+              {
+                "name": "inputType",
+                "type": "uint8",
+                "internalType": "enum InputType"
+              },
+              {
+                "name": "data",
+                "type": "bytes",
+                "internalType": "bytes"
+              }
+            ]
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct Offer",
+            "components": [
+              {
+                "name": "minPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "maxPrice",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "rampUpStart",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "rampUpPeriod",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockTimeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "timeout",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "lockCollateral",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "clientSignature",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RoleAdminChanged",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "previousAdminRole",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "newAdminRole",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RoleGranted",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RoleRevoked",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Upgraded",
+    "inputs": [
+      {
+        "name": "version",
+        "type": "uint64",
+        "indexed": true,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Upgraded",
+    "inputs": [
+      {
+        "name": "implementation",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Withdrawal",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "value",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "error",
+    "name": "AccessControlBadConfirmation",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AccessControlUnauthorizedAccount",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "neededRole",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "AddressEmptyCode",
+    "inputs": [
+      {
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "BatchSizeExceedsLimit",
+    "inputs": [
+      {
+        "name": "batchSize",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "limit",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ECDSAInvalidSignature",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ECDSAInvalidSignatureLength",
+    "inputs": [
+      {
+        "name": "length",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ECDSAInvalidSignatureS",
+    "inputs": [
+      {
+        "name": "s",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ERC1967InvalidImplementation",
+    "inputs": [
+      {
+        "name": "implementation",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ERC1967NonPayable",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "FailedCall",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InsufficientBalance",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "InvalidInitialization",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidRequest",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidSignature",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotInitializing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "RequestIsExpired",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      },
+      {
+        "name": "deadline",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RequestIsFulfilled",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RequestIsLocked",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RequestIsNotExpired",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      },
+      {
+        "name": "deadline",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RequestIsNotLocked",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RequestIsNotLockedOrPriced",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RequestIsSlashed",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RequestLockIsExpired",
+    "inputs": [
+      {
+        "name": "requestId",
+        "type": "uint256",
+        "internalType": "RequestId"
+      },
+      {
+        "name": "lockDeadline",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "SafeCastOverflowedUintDowncast",
+    "inputs": [
+      {
+        "name": "bits",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "SelectorMismatch",
+    "inputs": [
+      {
+        "name": "required",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      },
+      {
+        "name": "provided",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "TransferFailed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UUPSUnauthorizedCallContext",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UUPSUnsupportedProxiableUUID",
+    "inputs": [
+      {
+        "name": "slot",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnfulfillableCallback",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "VerificationFailed",
+    "inputs": []
   }
 ]

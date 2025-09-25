@@ -1,6 +1,9 @@
 specVersion: 1.2.0
 indexerHints:
   prune: auto
+description: Indexes Signal Ethereum proofs posted to the Boundless Marketplace contract on Base
+features:
+    - nonFatalErrors
 schema:
   file: ./schema.graphql
 dataSources:
@@ -8,9 +11,9 @@ dataSources:
     name: BoundlessMarket
     network: base
     source:
-      address: "0x26759dbB201aFbA361Bec78E097Aa3942B0b4AB8"
+      address: "0xfd152dadc5183870710fe54f939eae3ab9f0fe82"
       abi: BoundlessMarket
-      startBlock: 34270500
+      startBlock: 35972996 # This is when 1.2.0 signal proofs were enabled
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
@@ -21,7 +24,7 @@ dataSources:
         - name: BoundlessMarket
           file: ./abis/BoundlessMarket.json
       eventHandlers:
-        - event: ProofDelivered(indexed uint256,indexed address,(uint256,bytes32,bytes32,bytes,bytes))
+        - event: ProofDelivered(indexed uint256,indexed address,(uint256,bytes32,bytes32,uint8,bytes,bytes))
           handler: handleProofDelivered
 
       file: ./src/boundless-market.ts
