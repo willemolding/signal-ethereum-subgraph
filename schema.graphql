@@ -13,5 +13,6 @@ type SignalEthereumProof @entity(immutable: true) {
 
   finalizedSlot: BigInt!
 
+  journalData: Bytes!
   seal: Bytes!
 }

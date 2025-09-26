@@ -37,6 +37,7 @@ export function handleProofDelivered(event: ProofDelivered): void {
 
     proof.finalizedSlot = journal[8].toBigInt()
 
+    proof.journalData = journalBytes
     proof.seal = event.params.fulfillment.seal
     proof.save()
 }
