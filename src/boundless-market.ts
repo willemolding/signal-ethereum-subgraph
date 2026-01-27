@@ -1,4 +1,4 @@
-import { BigInt, Bytes, ethereum } from "@graphprotocol/graph-ts"
+import { Bytes, crypto, ethereum } from "@graphprotocol/graph-ts"
 import {
   ProofDelivered,
 } from "../generated/BoundlessMarket/BoundlessMarket"
@@ -19,25 +19,21 @@ export function handleProofDelivered(event: ProofDelivered): void {
       return;
     }
 
-    let proof = new SignalEthereumProof(Bytes.fromByteArray(Bytes.fromBigInt(event.params.requestId)))
-    
     let journal = ethereum.decode('(u64,bytes32,u64,bytes32,u64,bytes32,u64,bytes32,u64)', journalBytes)!.toTuple();
 
-    proof.preStateCurrentJustifiedEpoch = journal[0].toBigInt()
-    proof.preStateCurrentJustifiedRoot = journal[1].toBytes()
+    let seal = event.params.fulfillment.seal
+    let id = Bytes.fromByteArray(crypto.keccak256(seal))
+    if (SignalEthereumProof.load(id) != null) {
+      return  // Already indexed
+    }
 
-    proof.preStateFinalizedEpoch = journal[2].toBigInt()
-    proof.preStateFinalizedRoot = journal[3].toBytes()
-
-    proof.postStateCurrentJustifiedEpoch = journal[4].toBigInt()
-    proof.postStateCurrentJustifiedRoot = journal[5].toBytes()
-
-    proof.postStateFinalizedEpoch = journal[6].toBigInt()
-    proof.postStateFinalizedRoot = journal[7].toBytes()
+    let proof = new SignalEthereumProof(id)
+    proof.preState = Bytes.fromUint8Array(journalBytes.slice(0, 128)) // first four fields only
+    proof.postState = Bytes.fromUint8Array(journalBytes.slice(128, 256)) // next four fields only
 
     proof.finalizedSlot = journal[8].toBigInt()
 
     proof.journalData = journalBytes
-    proof.seal = event.params.fulfillment.seal
+    proof.seal = seal
     proof.save()
 }

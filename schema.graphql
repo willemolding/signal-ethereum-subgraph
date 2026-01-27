@@ -1,15 +1,8 @@
 type SignalEthereumProof @entity(immutable: true) {
   id: Bytes!
 
-  preStateCurrentJustifiedEpoch: BigInt!
-  preStateCurrentJustifiedRoot: Bytes!
-  preStateFinalizedEpoch: BigInt!
-  preStateFinalizedRoot: Bytes!
-
-  postStateCurrentJustifiedEpoch: BigInt!
-  postStateCurrentJustifiedRoot: Bytes!
-  postStateFinalizedEpoch: BigInt!
-  postStateFinalizedRoot: Bytes!
+  preState: Bytes!
+  postState: Bytes!
 
   finalizedSlot: BigInt!
 

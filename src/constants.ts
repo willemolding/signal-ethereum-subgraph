@@ -1,3 +1,3 @@
 import { Bytes } from "@graphprotocol/graph-ts";
 
-export const SIGNAL_ETHEREUM_IMAGE_ID: Bytes = Bytes.fromHexString("0x1ad9f1f9cfa68ad10ea1e12f973194ae56ac8f78e2f65fac5697902a16919e33")
+export const SIGNAL_ETHEREUM_IMAGE_ID: Bytes = Bytes.fromHexString("0x0ccb3d146a7f64e78cc1d146acc26912138ea39bb79b4ca74423389d61b2c30e")
