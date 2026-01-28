@@ -1,4 +1,4 @@
-import { Bytes, crypto, ethereum } from "@graphprotocol/graph-ts"
+import { Bytes, crypto, ethereum, log } from "@graphprotocol/graph-ts"
 import {
   ProofDelivered,
 } from "../generated/BoundlessMarket/BoundlessMarket"
@@ -11,7 +11,12 @@ export function handleProofDelivered(event: ProofDelivered): void {
       return;
     }
 
-    let imageIdAndJournal = ethereum.decode('(bytes32,bytes)', event.params.fulfillment.fulfillmentData)!.toTuple();
+    let decodedFulfillment = ethereum.decode('(bytes32,bytes)', event.params.fulfillment.fulfillmentData);
+    if (decodedFulfillment == null) {
+      log.warning('Failed to decode fulfillment data for tx {}', [event.transaction.hash.toHexString()]);
+      return;
+    }
+    let imageIdAndJournal = decodedFulfillment.toTuple();
     let imageId = imageIdAndJournal[0].toBytes()
     let journalBytes = imageIdAndJournal[1].toBytes()
 
@@ -19,7 +24,12 @@ export function handleProofDelivered(event: ProofDelivered): void {
       return;
     }
 
-    let journal = ethereum.decode('(u64,bytes32,u64,bytes32,u64,bytes32,u64,bytes32,u64)', journalBytes)!.toTuple();
+    let decodedJournal = ethereum.decode('(u64,bytes32,u64,bytes32,u64,bytes32,u64,bytes32,u64)', journalBytes);
+    if (decodedJournal == null) {
+      log.warning('Failed to decode journal data for tx {}', [event.transaction.hash.toHexString()]);
+      return;
+    }
+    let journal = decodedJournal.toTuple();
 
     let seal = event.params.fulfillment.seal
     let id = Bytes.fromByteArray(crypto.keccak256(seal))
